@@ -19,13 +19,13 @@ The release environment is named `llmprint`.
 For release, the exported environment file is:
 
 ```bash
-release_code/environment.yml
+environment.yml
 ```
 
 You can recreate it with:
 
 ```bash
-conda env create -f release_code/environment.yml
+conda env create -f environment.yml
 conda activate llmprint
 ```
 
@@ -42,7 +42,7 @@ pip install torch transformers huggingface_hub numpy tqdm
 1. Generate token pairs.
 
 ```bash
-python release_code/generate_pairs.py \
+python generate_pairs.py \
   --base-model meta-llama/Meta-Llama-3-8B \
   --num-pairs 300 \
   --output word_pairs_Meta-Llama-3-8B.pt
@@ -51,7 +51,7 @@ python release_code/generate_pairs.py \
 2. Optimize fingerprint suffixes.
 
 ```bash
-python release_code/generate_adv_prompt.py \
+python generate_adv_prompt.py \
   --base-model meta-llama/Meta-Llama-3-8B \
   --pairs-path word_pairs_Meta-Llama-3-8B.pt \
   --output-dir Meta-Llama-3-8B_adv_suffix_ids_target
@@ -60,9 +60,9 @@ python release_code/generate_adv_prompt.py \
 3. Produce probability sequences for post-trained suspects and the base model.
 
 ```bash
-python release_code/produce_prob_finetune_batch.py \
+python produce_prob_finetune_batch.py \
   --base-model meta-llama/Meta-Llama-3-8B \
-  --model-list-path release_code/model_lists/llama3/post_train.pt \
+  --model-list-path model_lists/llama3/post_train.pt \
   --include-base-model \
   --adv-dir ./Meta-Llama-3-8B_adv_suffix_ids_target \
   --pairs-path ./word_pairs_Meta-Llama-3-8B.pt \
@@ -73,9 +73,9 @@ python release_code/produce_prob_finetune_batch.py \
 4. Produce calibration results for validation negatives.
 
 ```bash
-python release_code/produce_prob_finetune_batch.py \
+python produce_prob_finetune_batch.py \
   --base-model meta-llama/Meta-Llama-3-8B \
-  --model-list-path release_code/model_lists/validation_negatives.pt \
+  --model-list-path model_lists/validation_negatives.pt \
   --adv-dir ./Meta-Llama-3-8B_adv_suffix_ids_target \
   --pairs-path ./word_pairs_Meta-Llama-3-8B.pt \
   --modes graybox blackbox \
@@ -91,7 +91,7 @@ python release_code/produce_prob_finetune_batch.py \
 Gray-box:
 
 ```bash
-python release_code/model_test_prob.py \
+python model_test_prob.py \
   --base-model meta-llama/Meta-Llama-3-8B \
   --detect-type graybox \
   --adv-dir ./Meta-Llama-3-8B_adv_suffix_ids_target \
@@ -101,7 +101,7 @@ python release_code/model_test_prob.py \
 Black-box:
 
 ```bash
-python release_code/model_test_prob.py \
+python model_test_prob.py \
   --base-model meta-llama/Meta-Llama-3-8B \
   --detect-type blackbox \
   --adv-dir ./Meta-Llama-3-8B_adv_suffix_ids_target \
