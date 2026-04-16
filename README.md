@@ -1,4 +1,4 @@
-# LLMPrint Release Code
+# LLMPrint Official Code
 
 This is the official code implementation for the ACL 2026 Main paper, "Fingerprinting LLMs via Prompt Injection".
 
